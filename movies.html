@@ -1,1 +1,91 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/movies.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <title>Movies | REELIX</title>
+</head>
+<body>
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">REEL<span>IX</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="movies.html" class="active">Movies</a>
+      <a href="showtimes.html">Showtimes</a>
+      <a href="prices.html">Prices</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="signin.html" class="btn-signin">Sign In</a>
+  </div>
+</header>
+<main>
+  <div class="page-head">
+    <h1>Now Showing</h1>
+    <p>Pick a movie, check the showtimes, and book your seats.</p>
+  </div>
+  <form class="toolbar" action="movies.html">
+    <input class="search" type="search" name="q" placeholder="Search movies" aria-label="Search movies">
+    <div class="chips">
+      <a class="chip active" href="movies.html">All</a>
+      <a class="chip" href="movies.html">Action</a>
+      <a class="chip" href="movies.html">Drama</a>
+      <a class="chip" href="movies.html">Comedy</a>
+      <a class="chip" href="movies.html">Sci-Fi</a>
+      <a class="chip" href="movies.html">Horror</a>
+    </div>
+  </form>
+  <section class="movie-grid">
+      <a class="movie-card" href="movie-details.html">
+        <div class="poster p1"><span>Red Horizon</span></div>
+        <h3>Red Horizon</h3>
+        <p class="info">Action &bull; <span class="rating">&#9733; 8.1</span></p>
+      </a>
+      <a class="movie-card" href="movie-details.html">
+        <div class="poster p2"><span>Midnight Orbit</span></div>
+        <h3>Midnight Orbit</h3>
+        <p class="info">Sci-Fi &bull; <span class="rating">&#9733; 7.9</span></p>
+      </a>
+      <a class="movie-card" href="movie-details.html">
+        <div class="poster p3"><span>The Last Reel</span></div>
+        <h3>The Last Reel</h3>
+        <p class="info">Drama &bull; <span class="rating">&#9733; 8.4</span></p>
+      </a>
+      <a class="movie-card" href="movie-details.html">
+        <div class="poster p4"><span>Green Line</span></div>
+        <h3>Green Line</h3>
+        <p class="info">Comedy &bull; <span class="rating">&#9733; 7.2</span></p>
+      </a>
+      <a class="movie-card" href="movie-details.html">
+        <div class="poster p5"><span>Echo Chamber</span></div>
+        <h3>Echo Chamber</h3>
+        <p class="info">Horror &bull; <span class="rating">&#9733; 6.8</span></p>
+      </a>
+      <a class="movie-card" href="movie-details.html">
+        <div class="poster p6"><span>Golden Hour</span></div>
+        <h3>Golden Hour</h3>
+        <p class="info">Drama &bull; <span class="rating">&#9733; 7.6</span></p>
+      </a>
+      <a class="movie-card" href="movie-details.html">
+        <div class="poster p7"><span>Deep Signal</span></div>
+        <h3>Deep Signal</h3>
+        <p class="info">Sci-Fi &bull; <span class="rating">&#9733; 8.0</span></p>
+      </a>
+      <a class="movie-card" href="movie-details.html">
+        <div class="poster p8"><span>Dust and Iron</span></div>
+        <h3>Dust and Iron</h3>
+        <p class="info">Action &bull; <span class="rating">&#9733; 7.4</span></p>
+      </a>
+  </section>
+</main>
+<footer class="footer">
+  <p>&copy; 2026 REELIX. All rights reserved.</p>
+</footer>
+</body>
+</html>
