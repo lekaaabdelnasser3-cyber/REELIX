@@ -1,1 +1,157 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Showtimes | REELIX</title>
+  <link rel="stylesheet" href="css/showtimes.css">
+</head>
+<body class="st-body">
+  <header class="st-header">
+    <a href="index.html" class="st-logo">REEL<span>IX</span></a>
+    <nav class="st-nav">
+      <a href="index.html">Home</a>
+      <a href="movies.html">Movies</a>
+      <a href="showtimes.html" class="active">Showtimes</a>
+      <a href="prices.html">Prices</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="signin.html" class="st-signin">Sign In</a>
+  </header>
+  <main class="st-main">
+    <section class="st-hero">
+      <h1>Showtimes</h1>
+      <p>Pick your day, choose your movie and book your seat in seconds.</p>
+    </section>
+    <section class="st-filters">
+      <div class="st-days" id="days">
+        <button class="st-day active" data-day="today"><span>Today</span><strong>Sun 6</strong></button>
+        <button class="st-day" data-day="mon"><span>Tomorrow</span><strong>Mon 7</strong></button>
+        <button class="st-day" data-day="tue"><span>Tuesday</span><strong>Tue 8</strong></button>
+        <button class="st-day" data-day="wed"><span>Wednesday</span><strong>Wed 9</strong></button>
+        <button class="st-day" data-day="thu"><span>Thursday</span><strong>Thu 10</strong></button>
+      </div>
+      <div class="st-select-group">
+        <label for="format">Format</label>
+        <select id="format">
+          <option value="all">All formats</option>
+          <option value="2D">2D</option>
+          <option value="3D">3D</option>
+          <option value="IMAX">IMAX</option>
+        </select>
+      </div>
+    </section>
+    <section class="st-list" id="list">
+      <article class="st-card" data-format="2D IMAX">
+        <div class="st-poster p1"><span>A</span></div>
+        <div class="st-info">
+          <h2>Action Movie</h2>
+          <p class="st-meta">Action • 2h 15m • PG-13</p>
+          <p class="st-desc">A fast-paced thriller full of chases, twists and big screen moments.</p>
+          <div class="st-times">
+            <a href="booking.html" class="st-time">
+              <b>1:00 PM</b><small>2D</small>
+            </a>
+            <a href="booking.html" class="st-time">
+              <b>4:30 PM</b><small>IMAX</small>
+            </a>
+            <a href="booking.html" class="st-time">
+              <b>8:00 PM</b><small>2D</small>
+            </a>
+            <a href="booking.html" class="st-time">
+              <b>11:00 PM</b><small>IMAX</small>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="st-card" data-format="2D 3D">
+        <div class="st-poster p2"><span>C</span></div>
+        <div class="st-info">
+          <h2>Comedy Night</h2>
+          <p class="st-meta">Comedy • 1h 50m • PG</p>
+          <p class="st-desc">A feel-good comedy for friends and family that will keep you laughing.</p>
+          <div class="st-times">
+            <a href="booking.html" class="st-time">
+              <b>2:00 PM</b><small>2D</small>
+            </a>
+            <a href="booking.html" class="st-time">
+              <b>5:15 PM</b><small>3D</small>
+            </a>
+            <a href="booking.html" class="st-time">
+              <b>9:30 PM</b><small>3D</small>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="st-card" data-format="2D">
+        <div class="st-poster p3"><span>D</span></div>
+        <div class="st-info">
+          <h2>Drama Story</h2>
+          <p class="st-meta">Drama • 2h 05m • PG-13</p>
+          <p class="st-desc">A deep and emotional story about family, loss and hope.</p>
+          <div class="st-times">
+            <a href="booking.html" class="st-time">
+              <b>3:00 PM</b><small>2D</small>
+            </a>
+            <a href="booking.html" class="st-time">
+              <b>6:45 PM</b><small>2D</small>
+            </a>
+            <a href="booking.html" class="st-time sold">
+              <b>10:00 PM</b><small>Sold out</small>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="st-card" data-format="3D IMAX">
+        <div class="st-poster p4"><span>S</span></div>
+        <div class="st-info">
+          <h2>Sci-Fi Journey</h2>
+          <p class="st-meta">Sci-Fi • 2h 30m • PG-13</p>
+          <p class="st-desc">An epic trip across the galaxy with stunning visuals and sound.</p>
+          <div class="st-times">
+            <a href="booking.html" class="st-time">
+              <b>12:30 PM</b><small>3D</small>
+            </a>
+            <a href="booking.html" class="st-time">
+              <b>4:00 PM</b><small>IMAX</small>
+            </a>
+            <a href="booking.html" class="st-time">
+              <b>7:30 PM</b><small>IMAX</small>
+            </a>
+            <a href="booking.html" class="st-time">
+              <b>10:45 PM</b><small>3D</small>
+            </a>
+          </div>
+        </div>
+      </article>
+      <p class="st-empty" id="empty" hidden>No showtimes match this format.</p>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer class="st-footer">
+    <p>&copy; 2026 REELIX. All rights reserved.</p>
+  </footer>
+  <script>
+    document.querySelectorAll('.st-day').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.st-day').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+      });
+    });
+    var select = document.getElementById('format');
+    select.addEventListener('change', function () {
+      var value = select.value, shown = 0;
+      document.querySelectorAll('.st-card').forEach(function (card) {
+        var match = value === 'all' || card.dataset.format.split(' ').indexOf(value) !== -1;
+        card.style.display = match ? '' : 'none';
+        if (match) shown++;
+        card.querySelectorAll('.st-time').forEach(function (t) {
+          var f = t.querySelector('small').textContent;
+          t.style.display = (value === 'all' || f === value || f === 'Sold out') ? '' : 'none';
+        });
+      });
+      document.getElementById('empty').hidden = shown !== 0;
+    });
+  </script>
+</body>
+</html>
