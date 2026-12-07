@@ -1,1 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/booking.css">
+  <script>
+    (function () {
+      var theme = "dark";
+      try { theme = localStorage.getItem("theme") || "dark"; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
 
+  <div class="beam" aria-hidden="true"></div>
+
+  <main class="booking-page">
+    <button type="button" class="theme-toggle" id="theme-toggle"></button>
+
+    <header class="page-header">
+      <h1 class="page-title">Get your seats</h1>
+      <p class="page-subtitle">Pick a time, choose how to pay, and we hold your tickets.</p>
+    </header>
+
+    <div class="booking-layout">
+
+      <div class="booking-steps">
+
+        <section class="panel booking-form">
+          <h2>Your details</h2>
+          <form action="#" method="post">
+
+            <div class="form-group">
+              <label for="fullname">Full name</label>
+              <input type="text" id="fullname" name="fullname" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="name@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone number</label>
+                <input type="tel" id="phone" name="phone" placeholder="01xxxxxxxxx" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required>
+              </div>
+              <div class="form-group">
+                <label for="time">Showtime</label>
+                <select id="time" name="time">
+                  <option>4:00 PM</option>
+                  <option>7:00 PM</option>
+                  <option>10:00 PM</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="tickets">Tickets</label>
+                <input type="number" id="tickets" name="tickets" value="2" min="1" max="10">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Notes (optional)</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Anything we should know?"></textarea>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel payment-methods">
+          <h2>How would you like to pay?</h2>
+
+          <div class="payment-grid">
+            <label class="payment-option">
+              <input type="radio" name="payment" value="card" checked>
+              <span class="dot"></span>
+              <span class="payment-text">
+                <strong>Bank card</strong>
+                <small>Visa or Mastercard</small>
+              </span>
+            </label>
+
+            <label class="payment-option">
+              <input type="radio" name="payment" value="wallet">
+              <span class="dot"></span>
+              <span class="payment-text">
+                <strong>E-wallet</strong>
+                <small>Vodafone Cash</small>
+              </span>
+            </label>
+
+            <label class="payment-option">
+              <input type="radio" name="payment" value="cash">
+              <span class="dot"></span>
+              <span class="payment-text">
+                <strong>At the cinema</strong>
+                <small>Pay when you arrive</small>
+              </span>
+            </label>
+          </div>
+        </section>
+
+      </div>
+
+      <aside class="ticket">
+        <div class="ticket-main">
+          <h2>Order summary</h2>
+          <p class="ticket-movie">Movie Title</p>
+
+          <div class="summary-row">
+            <span>Ticket price</span>
+            <span>100 EGP</span>
+          </div>
+          <div class="summary-row">
+            <span>Tickets</span>
+            <span>2</span>
+          </div>
+          <div class="summary-row">
+            <span>Tax</span>
+            <span>20 EGP</span>
+          </div>
+        </div>
+
+        <div class="ticket-stub">
+          <div class="summary-row total">
+            <span>Total</span>
+            <span>220 EGP</span>
+          </div>
+          <button type="submit" class="confirm-btn">Confirm booking</button>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <div class="seats" aria-hidden="true"></div>
+
+  <script>
+    var root = document.documentElement;
+    var toggle = document.getElementById("theme-toggle");
+
+    function updateLabel() {
+      toggle.textContent = root.getAttribute("data-theme") === "dark" ? "Switch to light" : "Switch to dark";
+    }
+
+    toggle.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      updateLabel();
+    });
+
+    updateLabel();
+  </script>
+
+</body>
+</html>
