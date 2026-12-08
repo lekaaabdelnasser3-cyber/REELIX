@@ -1,1 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | REELIX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">REEL<span>IX</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="movies.html">Movies</a>
+      <a href="showtimes.html">Showtimes</a>
+      <a href="booking.html">Booking</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <a href="signin.html" class="btn-signin">Sign In</a>
+  </div>
+</header>
 
+<main>
+  <div class="contact-head">
+    <h1>Contact Us</h1>
+    <p>Questions about a booking, a lost item, or a group visit? Send us a message and we reply within a day.</p>
+  </div>
+
+  <div class="contact-layout">
+    <!-- Contact form -->
+    <section class="card contact-form">
+      <h2>Send a message</h2>
+      <form action="#" method="post">
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="name@example.com" required>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="phone">Phone (optional)</label>
+            <input type="tel" id="phone" name="phone" placeholder="01xxxxxxxxx">
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject">
+              <option>Booking problem</option>
+              <option>Refund request</option>
+              <option>Group or school visit</option>
+              <option>Lost and found</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Write your message here" required></textarea>
+        </div>
+
+        <button type="submit" class="btn block">Send message</button>
+      </form>
+    </section>
+
+    <!-- Cinema info + map -->
+    <aside class="contact-side">
+      <div class="card info-list">
+        <h2>Visit the cinema</h2>
+        <div class="info-item">
+          <span class="info-label">Address</span>
+          <p>Cairo Festival City Mall, 3rd floor, New Cairo</p>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Phone</span>
+          <p><a href="tel:+20223456789">+20 2 2345 6789</a></p>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Email</span>
+          <p><a href="mailto:hello@reelix.com">hello@reelix.com</a></p>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Open</span>
+          <p>Every day, 11:00 AM to 2:00 AM</p>
+        </div>
+      </div>
+
+      <div class="map">
+        <iframe
+          title="REELIX cinema location on the map"
+          src="https://maps.google.com/maps?q=Cairo%20Festival%20City%20Mall&z=15&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>&copy; 2026 REELIX. All rights reserved.</p>
+</footer>
+</body>
+</html>

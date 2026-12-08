@@ -1,1 +1,178 @@
+/* ===== Sign In page ===== */
+.signin-page {
+  display: flex;
+  justify-content: center;
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
 
+/* Two columns: art panel | form */
+.signin-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 880px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Left panel with a red cinema light */
+.signin-art {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px 32px;
+  min-height: 460px;
+  background:
+    radial-gradient(circle at 30% 0%, rgba(229, 9, 20, 0.55), transparent 60%),
+    linear-gradient(160deg, #3b0a12, var(--bg) 75%);
+}
+
+.art-tag {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.signin-art h1 {
+  font-size: 3rem;
+  line-height: 1;
+  margin: 6px 0 20px;
+}
+
+.perks {
+  list-style: none;
+  color: var(--muted);
+}
+
+.perks li {
+  padding: 6px 0 6px 22px;
+  position: relative;
+}
+
+/* Small red bar before each perk */
+.perks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 10px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.signin-form {
+  padding: 40px 36px;
+}
+
+.signin-form h2 {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.signin-sub {
+  color: var(--muted);
+  margin: 6px 0 24px;
+}
+
+.signin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.remember input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.link {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* "or" line */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.btn-ghost {
+  display: block;
+  text-align: center;
+  padding: 11px 18px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transition: border-color 0.2s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--muted);
+}
+
+.signup-text {
+  margin-top: 22px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ===== Tablet and mobile ===== */
+@media (max-width: 760px) {
+  .signin-box {
+    grid-template-columns: 1fr;
+  }
+
+  .signin-art {
+    min-height: auto;
+    padding: 28px 24px;
+  }
+
+  .signin-art h1 {
+    font-size: 2.3rem;
+  }
+
+  .signin-form {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 400px) {
+  .signin-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

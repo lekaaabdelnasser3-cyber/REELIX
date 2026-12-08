@@ -4,20 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Showtimes | REELIX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/showtimes.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body class="st-body">
-  <header class="st-header">
-    <a href="index.html" class="st-logo">REEL<span>IX</span></a>
-    <nav class="st-nav">
+  <header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">REEL<span>IX</span></a>
+    <nav>
       <a href="index.html">Home</a>
       <a href="movies.html">Movies</a>
       <a href="showtimes.html" class="active">Showtimes</a>
-      <a href="prices.html">Prices</a>
+      <a href="booking.html">Booking</a>
       <a href="contact.html">Contact</a>
     </nav>
-    <a href="signin.html" class="st-signin">Sign In</a>
-  </header>
+    <a href="signin.html" class="btn-signin">Sign In</a>
+  </div>
+</header>
   <main class="st-main">
     <section class="st-hero">
       <h1>Showtimes</h1>
@@ -127,10 +134,9 @@
       <p class="st-empty" id="empty" hidden>No showtimes match this format.</p>
     </section>
   </main>
-  <!-- Footer -->
-  <footer class="st-footer">
-    <p>&copy; 2026 REELIX. All rights reserved.</p>
-  </footer>
+<footer class="footer">
+  <p>&copy; 2026 REELIX. All rights reserved.</p>
+</footer>
   <script>
     document.querySelectorAll('.st-day').forEach(function (btn) {
       btn.addEventListener('click', function () {

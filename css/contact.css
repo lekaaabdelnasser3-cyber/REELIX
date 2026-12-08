@@ -1,1 +1,107 @@
+/* ===== Contact page ===== */
+.contact-head {
+  margin-bottom: 28px;
+}
 
+.contact-head h1 {
+  font-size: 2.6rem;
+  line-height: 1.1;
+}
+
+.contact-head p {
+  color: var(--muted);
+  max-width: 560px;
+}
+
+/* Form on the left, info + map on the right */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.contact-form,
+.info-list {
+  padding: 28px;
+  border: 1px solid var(--line);
+}
+
+.contact-form h2,
+.info-list h2 {
+  font-size: 1.7rem;
+  margin-bottom: 18px;
+}
+
+/* Two fields side by side */
+.field-row {
+  display: flex;
+  gap: 16px;
+}
+
+.field-row .field {
+  flex: 1;
+}
+
+.contact-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.info-item {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.info-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.info-item a:hover {
+  color: var(--accent);
+}
+
+/* Map box */
+.map {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  aspect-ratio: 4 / 3;
+}
+
+.map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  /* Dark map to match the site */
+  filter: invert(90%) hue-rotate(180deg) grayscale(30%);
+}
+
+/* ===== Tablet and mobile ===== */
+@media (max-width: 860px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .field-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contact-form,
+  .info-list {
+    padding: 20px;
+  }
+
+  .contact-head h1 {
+    font-size: 2.1rem;
+  }
+}

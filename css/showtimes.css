@@ -1,51 +1,23 @@
+/* Colors come from base.css so every page matches (Task 7) */
 :root {
-  --st-bg: #0d0d14;
-  --st-card: #171722;
-  --st-border: #2a2a3a;
-  --st-text: #f2f2f7;
-  --st-muted: #9a9ab0;
-  --st-accent: #e50914;
-  --st-accent-2: #ff5a5f;
+  --st-bg: var(--bg);
+  --st-card: var(--card);
+  --st-border: var(--line);
+  --st-text: var(--text);
+  --st-muted: var(--muted);
+  --st-accent: var(--accent);
+  --st-accent-2: var(--accent-hover);
 }
 .st-body {
   margin: 0;
   background: var(--st-bg);
   color: var(--st-text);
-  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-  line-height: 1.5;
 }
 .st-body *, .st-body *::before, .st-body *::after { box-sizing: border-box; }
 .st-body a { text-decoration: none; color: inherit; }
-/* Header */
-.st-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 14px 5%;
-  background: rgba(13, 13, 20, 0.95);
-  border-bottom: 1px solid var(--st-border);
-  backdrop-filter: blur(6px);
-}
-.st-logo { font-size: 1.6rem; font-weight: 800; letter-spacing: 2px; }
-.st-logo span { color: var(--st-accent); }
-.st-nav { display: flex; gap: 22px; }
-.st-nav a { color: var(--st-muted); font-weight: 500; padding: 6px 2px; transition: color .2s; }
-.st-nav a:hover, .st-nav a.active { color: var(--st-text); border-bottom: 2px solid var(--st-accent); }
-.st-signin {
-  background: var(--st-accent);
-  padding: 8px 18px;
-  border-radius: 6px;
-  font-weight: 600;
-  transition: background .2s;
-}
-.st-signin:hover { background: var(--st-accent-2); }
-.st-main { max-width: 1100px; margin: 0 auto; padding: 40px 5% 60px; }
+.st-main { max-width: 1100px; margin: 0 auto; padding: 40px 16px 60px; }
 .st-hero { text-align: center; margin-bottom: 30px; }
-.st-hero h1 { font-size: 2.4rem; margin: 0 0 8px; }
+.st-hero h1 { font-size: 2.8rem; line-height: 1.1; margin: 0 0 8px; }
 .st-hero p { color: var(--st-muted); margin: 0; }
 .st-filters {
   display: flex;
@@ -114,7 +86,7 @@
 .p3 { background: linear-gradient(135deg, #373b44, #4286f4); }
 .p4 { background: linear-gradient(135deg, #1d2b64, #8e2de2); }
 .st-info { flex: 1; display: flex; flex-direction: column; }
-.st-info h2 { margin: 0 0 4px; font-size: 1.5rem; }
+.st-info h2 { margin: 0 0 4px; font-size: 1.8rem; }
 .st-meta { margin: 0 0 8px; color: var(--st-accent-2); font-size: .9rem; font-weight: 600; }
 .st-desc { margin: 0 0 16px; color: var(--st-muted); }
 .st-times { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
@@ -126,7 +98,7 @@
   padding: 8px 14px;
   border: 1px solid var(--st-border);
   border-radius: 8px;
-  background: #11111a;
+  background: var(--field);
   transition: all .2s;
 }
 .st-time b { font-size: .95rem; }
@@ -135,17 +107,7 @@
 .st-time:hover small { color: #fff; }
 .st-time.sold { opacity: .4; pointer-events: none; text-decoration: line-through; }
 .st-empty { text-align: center; color: var(--st-muted); padding: 30px 0; }
-.st-footer {
-  text-align: center;
-  padding: 24px 5%;
-  border-top: 1px solid var(--st-border);
-  color: var(--st-muted);
-  font-size: .9rem;
-}
-.st-footer p { margin: 0; }
 @media (max-width: 768px) {
-  .st-header { flex-wrap: wrap; justify-content: center; }
-  .st-nav { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; gap: 14px; }
   .st-hero h1 { font-size: 1.9rem; }
   .st-filters { flex-direction: column; align-items: stretch; }
   .st-day { min-width: 80px; padding: 8px 12px; }
