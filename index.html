@@ -1,43 +1,170 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reelix | Home</title>
-
-  <!-- Google Fonts -->
+  <title>Home</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-
-  <!-- Shared styles first, page style after -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script>
+    (function () {
+      var theme = "dark";
+      try { theme = localStorage.getItem("theme") || "dark"; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
 </head>
+
+
 <body>
+
   <header class="navbar">
   <div class="navbar-inner">
-    <a href="index.html" class="logo">Reel<span>ix</span></a>
-
+    <a href="index.html" class="logo">REEL<span>IX</span></a>
     <nav>
       <a href="index.html" class="active">Home</a>
       <a href="movies.html">Movies</a>
       <a href="showtimes.html">Showtimes</a>
       <a href="booking.html">Booking</a>
       <a href="contact.html">Contact</a>
+      <a href="about.html">About</a>
     </nav>
-
     <a href="signin.html" class="btn-signin">Sign In</a>
   </div>
 </header>
 
-  <main>
-    <!-- Home content here -->
+  <div class="beam" aria-hidden="true"></div>
+
+  <main class="home-page">
+    <button type="button" class="theme-toggle" id="theme-toggle"></button>
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="hero-tag">Opens December 18, 2026</p>
+        <h1 class="hero-title" id="hero-title">Avengers: Doomsday</h1>
+        <p class="hero-desc">Directed by Anthony and Joe Russo, with Robert Downey Jr. as Doctor Doom. The next big Marvel showdown is almost here.</p>
+
+        <ul class="countdown" id="countdown" aria-label="Time until release">
+          <li><strong id="cd-days">--</strong><span>Days</span></li>
+          <li><strong id="cd-hours">--</strong><span>Hours</span></li>
+          <li><strong id="cd-mins">--</strong><span>Min</span></li>
+          <li><strong id="cd-secs">--</strong><span>Sec</span></li>
+        </ul>
+
+        <div class="hero-actions">
+          <a class="book-btn hero-btn" href="movies.html">See now showing</a>
+          <a class="ghost-btn" href="#coming-soon">Coming soon</a>
+        </div>
+      </div>
+
+      <div class="poster hero-poster" style="--c1: #1c1030; --c2: #2f8f4a;">
+        <img class="poster-img" src="file:///C:/Users/Casper/Desktop/images%2023.jpg" alt="Avengers: Doomsday poster">
+        <span class="rating">Dec 18</span>
+        <h2 class="poster-title">Avengers: Doomsday</h2>
+      </div>
+    </section>
+
+    <!-- Coming Soon -->
+    <section class="coming-soon" id="coming-soon" aria-labelledby="coming-title">
+      <header class="section-header">
+        <h2 class="section-title" id="coming-title">Coming soon</h2>
+        <p class="section-subtitle">Get a reminder when tickets open.</p>
+      </header>
+
+      <div class="soon-grid">
+
+        <article class="movie-card">
+          <div class="poster" style="--c1: #1c1030; --c2: #2f8f4a;">
+            <img class="poster-img" src="file:///C:/Users/Casper/Desktop/images%2023.jpg" alt="Avengers: Doomsday poster" loading="lazy">
+            <span class="rating">Dec 18, 2026</span>
+            <h3 class="poster-title">Avengers: Doomsday</h3>
+          </div>
+          <div class="movie-info">
+            <p class="movie-meta">Action, Sci-Fi · 2026</p>
+            <p class="movie-desc">The Avengers reassemble to face their biggest threat yet.</p>
+            <button type="button" class="book-btn remind-btn" aria-pressed="false">Remind me</button>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster" style="--c1: #14243f; --c2: #b8402c;">
+            <img class="poster-img" src="file:///C:/Users/Casper/Desktop/images%20(4).jpg" alt="Avengers: Secret Wars poster" loading="lazy">
+            <span class="rating">Dec 17, 2027</span>
+            <h3 class="poster-title">Secret Wars</h3>
+          </div>
+          <div class="movie-info">
+            <p class="movie-meta">Action, Sci-Fi · 2027</p>
+            <p class="movie-desc">The follow-up that closes the Multiverse Saga.</p>
+            <button type="button" class="book-btn remind-btn" aria-pressed="false">Remind me</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">
-    <p>&copy 2026 Reelix</p>
-  </footer>
+  <div class="seats" aria-hidden="true"></div>
+
+  <script>
+    var root = document.documentElement;
+    var toggle = document.getElementById("theme-toggle");
+
+    function updateLabel() {
+      toggle.textContent = root.getAttribute("data-theme") === "dark" ? "Switch to light" : "Switch to dark";
+    }
+
+    toggle.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      updateLabel();
+    });
+
+    updateLabel();
+
+    // Missing poster image -> gradient + title fallback
+    document.querySelectorAll(".poster-img").forEach(function (img) {
+      function fail() { img.parentElement.classList.add("no-img"); }
+      img.addEventListener("error", fail);
+      if (img.complete && img.naturalWidth === 0) { fail(); }
+    });
+
+    // Countdown to the release date
+    var target = new Date("2026-12-18T00:00:00").getTime();
+    var cd = {
+      days: document.getElementById("cd-days"),
+      hours: document.getElementById("cd-hours"),
+      mins: document.getElementById("cd-mins"),
+      secs: document.getElementById("cd-secs")
+    };
+
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+    function tick() {
+      var diff = Math.max(0, target - Date.now());
+      cd.days.textContent = pad(Math.floor(diff / 86400000));
+      cd.hours.textContent = pad(Math.floor(diff / 3600000) % 24);
+      cd.mins.textContent = pad(Math.floor(diff / 60000) % 60);
+      cd.secs.textContent = pad(Math.floor(diff / 1000) % 60);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+
+    // Remind me buttons
+    document.querySelectorAll(".remind-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var on = btn.getAttribute("aria-pressed") !== "true";
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        btn.textContent = on ? "Reminder set" : "Remind me";
+      });
+    });
+  </script>
+
 </body>
 </html>

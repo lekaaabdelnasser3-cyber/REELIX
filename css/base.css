@@ -224,3 +224,316 @@ button {
   text-align: center;
   padding: 12px 18px;
 }
+
+/* ===== Sign In button: the team-names treatment, in the navbar ===== */
+/* Goes at the very END of css/base.css, after the .btn-signin rules above.
+   Every page loads base.css, so this changes the button on the whole site. */
+
+.btn-signin {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 9px 22px;
+  color: #ffffff;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background-color: var(--accent);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.14));
+  box-shadow: 0 6px 16px rgba(229, 9, 20, 0.25);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease,
+    background-color 0.3s ease;
+}
+
+/* The sweep: a light band that runs across the button, like the red wash on the team rows */
+.btn-signin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 32%, rgba(255, 255, 255, 0.5) 50%, transparent 68%);
+  transform: translateX(-100%);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+.btn-signin:hover,
+.btn-signin:focus-visible {
+  background-color: var(--accent-hover);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(0, 0, 0, 0.1));
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 28px rgba(229, 9, 20, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.btn-signin:hover::before,
+.btn-signin:focus-visible::before {
+  transform: translateX(100%);
+}
+
+.btn-signin:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 4px 12px rgba(229, 9, 20, 0.35);
+}
+
+/* Keyboard focus stays visible: a ring in the page's text colour, not red on red */
+.btn-signin:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* Tablet widths: with six nav links the button used to be squeezed onto two lines.
+   From 741px to 860px the row is tightened; below 741px the nav drops to its own row,
+   the same layout css/responsive.css uses on phones. */
+@media (min-width: 741px) and (max-width: 860px) {
+  .navbar nav {
+    margin-left: 20px;
+  }
+
+  .navbar nav a {
+    padding: 25px 10px;
+  }
+
+  .navbar nav a.active::after {
+    left: 10px;
+    right: 10px;
+  }
+
+  .btn-signin {
+    padding: 8px 16px;
+  }
+}
+
+@media (max-width: 740px) {
+  .navbar-inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 10px 16px;
+    gap: 4px;
+  }
+
+  .navbar nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .navbar nav a {
+    padding: 10px 6px;
+    font-size: 0.8rem;
+  }
+
+  .navbar nav a.active::after {
+    left: 6px;
+    right: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-signin,
+  .btn-signin::before {
+    transition: none;
+  }
+
+  .btn-signin:hover,
+  .btn-signin:focus-visible {
+    transform: none;
+  }
+
+  .btn-signin:hover::before,
+  .btn-signin:focus-visible::before {
+    transform: translateX(-100%);
+  }
+}
+.btn-signin,
+.book-btn,
+.remind-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.35s ease,
+              filter 0.3s ease;
+}
+
+.btn-signin::before,
+.book-btn::before,
+.remind-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 32%, rgba(255, 255, 255, 0.45) 50%, transparent 68%);
+  transform: translateX(-100%);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+.btn-signin:hover,
+.book-btn:hover,
+.remind-btn:hover,
+.btn-signin:focus-visible,
+.book-btn:focus-visible,
+.remind-btn:focus-visible {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.08);
+  box-shadow: 0 12px 28px rgba(229, 9, 20, 0.45);
+}
+
+.btn-signin:hover::before,
+.book-btn:hover::before,
+.remind-btn:hover::before,
+.btn-signin:focus-visible::before,
+.book-btn:focus-visible::before,
+.remind-btn:focus-visible::before {
+  transform: translateX(100%);
+}
+
+.btn-signin:active,
+.book-btn:active,
+.remind-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-signin:focus-visible,
+.book-btn:focus-visible,
+.remind-btn:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-signin,
+  .book-btn,
+  .remind-btn,
+  .btn-signin::before,
+  .book-btn::before,
+  .remind-btn::before {
+    transition: none;
+  }
+
+  .btn-signin:hover,
+  .book-btn:hover,
+  .remind-btn:hover {
+    transform: none;
+  }
+}
+/* ===== Navbar links: the team-names motion, in the navbar ===== */
+/* Goes at the very END of css/base.css, after the .navbar nav a rules above.
+   base.css loads on every page, so this changes the navbar links site-wide.
+   Nothing here adds width: the wash is a background on the link itself, the bar
+   is a pseudo element inside it and the movement is a transform, so the row
+   never gets wider and the links after the hovered one never move. */
+
+.navbar nav a {
+  /* the red wash: a left-to-right reveal, same direction as the team rows */
+  background-image: linear-gradient(90deg, rgba(229, 9, 20, 0.06), rgba(229, 9, 20, 0.26) 45%,
+      rgba(229, 9, 20, 0) 100%);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
+  transition: color 0.25s ease, background-size 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), text-shadow 0.35s ease;
+  /* grows from its left edge, so it opens into the gap on its right */
+  transform-origin: left center;
+}
+
+/* Thin red bar on the left edge, like the one on the team rows */
+.navbar nav a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.35s ease;
+  pointer-events: none;
+}
+
+.navbar nav a:hover,
+.navbar nav a:focus-visible {
+  color: #ffffff;
+  background-size: 100% 100%;
+  transform: translateX(3px) scale(1.03);
+  text-shadow: 0 0 18px rgba(229, 9, 20, 0.55);
+}
+
+.navbar nav a:hover::before,
+.navbar nav a:focus-visible::before {
+  transform: scaleY(1);
+}
+
+/* The link for the current page keeps its red underline as its resting state.
+   On hover the wash sits behind it, so the underline is still there to read. */
+.navbar nav a.active {
+  color: var(--text);
+}
+
+.navbar nav a.active:hover,
+.navbar nav a.active:focus-visible {
+  color: #ffffff;
+}
+
+/* Keyboard focus stays visible: a ring inside the link's padding, in the page's text colour */
+.navbar nav a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -6px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar nav a {
+    transition: color 0.25s ease;
+  }
+
+  .navbar nav a:hover,
+  .navbar nav a:focus-visible {
+    transform: none;
+  }
+}
+/* ===== Film-strip edges on every page ===== */
+/* Goes at the very END of css/base.css, after the existing rules.
+   This is the same decoration home.css already draws with body::before and
+   body::after, so the other pages get it without touching any HTML file.
+   The strips are fixed to the viewport edges and take no space in the layout,
+   so they cannot cause a horizontal scrollbar. pointer-events: none means they
+   never sit on top of a clickable thing.
+   They start at 1180px: that is the first width where the navbar logo and the
+   page content are clear of a 40px strip. Below that they are off, which is
+   what home.css already does on the home page (it hides them under 1100px). */
+
+@media (min-width: 1180px) {
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 40px;
+    z-index: 2;
+    pointer-events: none;
+    /* perforation holes down the strip, the same pattern home.css uses.
+       The fallback colours only matter on pages that do not load home.css. */
+    background:
+      repeating-linear-gradient(to bottom, var(--hole, #252933) 0 14px, transparent 14px 28px)
+        left 5px top 0 / 10px 100% no-repeat,
+      repeating-linear-gradient(to bottom, var(--hole, #252933) 0 14px, transparent 14px 28px)
+        right 5px top 0 / 10px 100% no-repeat,
+      var(--strip, #08090c);
+  }
+
+  body::before {
+    left: 0;
+  }
+
+  body::after {
+    right: 0;
+  }
+}
+

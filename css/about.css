@@ -1,0 +1,282 @@
+/* ===== About page ===== */
+/* Colours and fonts come from base.css: --card, --text, --muted, --accent, --line, --field */
+
+/* ---------- Intro ---------- */
+
+.about-hero {
+  max-width: 760px;
+  padding: 40px 0 8px;
+}
+
+.about-tag {
+  display: inline-block;
+  padding: 4px 14px;
+  margin-bottom: 18px;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.about-title {
+  font-size: clamp(40px, 7vw, 64px);
+  line-height: 1.02;
+}
+
+.about-desc {
+  margin-top: 16px;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* ---------- Section headings ---------- */
+
+.about-section {
+  margin-top: 72px;
+}
+
+.section-head {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: clamp(30px, 5vw, 42px);
+  line-height: 1.05;
+}
+
+.section-sub {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+/* ---------- What we do ---------- */
+
+.do-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.do-card {
+  padding: 22px;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.do-card h3 {
+  margin-bottom: 6px;
+  font-size: 1.5rem;
+}
+
+.do-card p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ---------- Team: the seven names as a credits list ---------- */
+
+.team-list {
+  position: relative;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.member {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 84px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  animation: team-in 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: border-color 0.3s;
+}
+
+/* Red wash that sweeps across the row */
+.member::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(229, 9, 20, 0.28), rgba(229, 9, 20, 0) 72%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+/* Thin red bar on the left edge */
+.member::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.35s ease;
+}
+
+.member-name {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: "Bebas Neue", Arial, sans-serif;
+  font-size: clamp(30px, 5.2vw, 54px);
+  line-height: 1;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  opacity: 0.82;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), letter-spacing 0.35s ease,
+    opacity 0.3s ease, text-shadow 0.35s ease;
+}
+
+/* Small red diamond in front of every name */
+.member-name::before {
+  content: "";
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  transform: rotate(45deg);
+  opacity: 0.55;
+  transition: opacity 0.3s ease, transform 0.35s ease;
+}
+
+.member:hover .member-name::before,
+.member:focus-visible .member-name::before {
+  opacity: 1;
+  transform: rotate(45deg) scale(1.4);
+}
+
+.member:hover,
+.member:focus-visible {
+  border-bottom-color: var(--accent);
+}
+
+.member:hover::before,
+.member:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.member:hover::after,
+.member:focus-visible::after {
+  transform: scaleY(1);
+}
+
+.member:hover .member-name,
+.member:focus-visible .member-name {
+  opacity: 1;
+  transform: translateX(16px);
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-shadow: 0 0 26px rgba(229, 9, 20, 0.45);
+}
+
+.member:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Entrance: each name rises in, one after the other */
+@keyframes team-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.member:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.member:nth-child(2) {
+  animation-delay: 0.11s;
+}
+
+.member:nth-child(3) {
+  animation-delay: 0.17s;
+}
+
+.member:nth-child(4) {
+  animation-delay: 0.23s;
+}
+
+.member:nth-child(5) {
+  animation-delay: 0.29s;
+}
+
+.member:nth-child(6) {
+  animation-delay: 0.35s;
+}
+
+.member:nth-child(7) {
+  animation-delay: 0.41s;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .do-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-hero {
+    padding-top: 28px;
+  }
+
+  .about-section {
+    margin-top: 48px;
+  }
+
+  .member {
+    min-height: 68px;
+    padding: 12px 14px;
+  }
+
+  .member-name {
+    gap: 12px;
+  }
+
+  .member:hover .member-name,
+  .member:focus-visible .member-name {
+    transform: translateX(10px);
+    letter-spacing: 1.5px;
+  }
+}
+
+/* Motion off: names are simply there */
+@media (prefers-reduced-motion: reduce) {
+  .member {
+    animation: none;
+  }
+
+  .member,
+  .member::before,
+  .member::after,
+  .member-name {
+    transition: none;
+  }
+
+  .member:hover .member-name,
+  .member:focus-visible .member-name {
+    transform: none;
+    letter-spacing: 0.5px;
+  }
+}

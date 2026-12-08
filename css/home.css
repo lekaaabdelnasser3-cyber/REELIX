@@ -398,3 +398,122 @@ body::after {
   }
 }
 
+/* ===== Theme switch: light theme + the toggle button ===== */
+/* Paste this at the very END of css/home.css, after everything else. */
+/* It only overrides variable names that base.css and home.css already use. */
+
+:root {
+  color-scheme: dark;
+}
+
+/* Light palette: same variables, lighter values, red a little darker so it stays readable on white */
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* from base.css */
+  --bg: #f6f3ee;
+  --card: #ffffff;
+  --text: #15171c;
+  --accent: #cf0a12;
+  --accent-hover: #a8080f;
+  --muted: #5c636e;
+  --line: #ddd5ca;
+  --field: #f1ece4;
+
+  /* from home.css */
+  --panel: var(--card);
+  --accent-ui: var(--accent);
+  --strip: #efe9e0;
+  --hole: #cdc4b6;
+  --seat: #e4dcd0;
+  --beam: rgba(207, 10, 18, 0.12);
+  --ticket-ink: #ffffff;
+}
+
+/* ---------- The button ---------- */
+
+.theme-toggle {
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text);
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 0.15s;
+}
+
+/* Sun while the page is dark (the click brings light), moon while it is light */
+.theme-toggle::before {
+  content: "☀";
+  font-size: 15px;
+  line-height: 1;
+}
+
+[data-theme="light"] .theme-toggle::before {
+  content: "☾";
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.theme-toggle:active {
+  transform: scale(0.97);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Light-mode polish ---------- */
+
+/* A dark poster tile on a light page needs a softer shadow */
+[data-theme="light"] .hero-poster {
+  box-shadow: 0 18px 40px rgba(20, 23, 28, 0.18);
+}
+
+/* White text on the old yellow hover was unreadable in both themes */
+.book-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+/* ---------- Smooth switch, no flash ---------- */
+
+body,
+.movie-card,
+.poster,
+.countdown li,
+.hero-tag,
+.ghost-btn,
+.seats,
+.theme-toggle {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .movie-card,
+  .poster,
+  .countdown li,
+  .hero-tag,
+  .ghost-btn,
+  .seats,
+  .theme-toggle {
+    transition: none;
+  }
+}
+
+
