@@ -12,25 +12,28 @@
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body class="st-body">
+
   <header class="navbar">
-  <div class="navbar-inner">
-    <a href="index.html" class="logo">REEL<span>IX</span></a>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="movies.html">Movies</a>
-      <a href="showtimes.html" class="active">Showtimes</a>
-      <a href="booking.html">Booking</a>
-      <a href="contact.html">Contact</a>
-      <a href="about.html">About</a>
-    </nav>
-    <a href="signin.html" class="btn-signin">Sign In</a>
-  </div>
-</header>
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">REEL<span>IX</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="showtimes.html" class="active">Showtimes</a>
+        <a href="booking.html">Booking</a>
+        <a href="contact.html">Contact</a>
+        <a href="about.html">About</a>
+      </nav>
+      <a href="signin.html" class="btn-signin">Sign In</a>
+    </div>
+  </header>
+
   <main class="st-main">
     <section class="st-hero">
       <h1>Showtimes</h1>
       <p>Pick your day, choose your movie and book your seat in seconds.</p>
     </section>
+
     <section class="st-filters">
       <div class="st-days" id="days">
         <button class="st-day active" data-day="today"><span>Today</span><strong>Sun 6</strong></button>
@@ -49,9 +52,12 @@
         </select>
       </div>
     </section>
+
     <section class="st-list" id="list">
       <article class="st-card" data-format="2D IMAX">
-        <div class="st-poster p1"><span>A</span></div>
+        <div class="st-poster p1">
+          <img src="../../WhatsApp Image 2026-12-13 at 4.14.21 AM (1).jpeg" alt="Action Movie Poster" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
+        </div>
         <div class="st-info">
           <h2>Action Movie</h2>
           <p class="st-meta">Action • 2h 15m • PG-13</p>
@@ -72,8 +78,11 @@
           </div>
         </div>
       </article>
+
       <article class="st-card" data-format="2D 3D">
-        <div class="st-poster p2"><span>C</span></div>
+        <div class="st-poster p1">
+          <img src="D:\project\WhatsApp Image 2026-12-13 at 4.14.21 AM.jpeg" alt="Movie Poster" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
+        </div>
         <div class="st-info">
           <h2>Comedy Night</h2>
           <p class="st-meta">Comedy • 1h 50m • PG</p>
@@ -91,8 +100,11 @@
           </div>
         </div>
       </article>
+
       <article class="st-card" data-format="2D">
-        <div class="st-poster p3"><span>D</span></div>
+        <div class="st-poster p1">
+          <img src="D:\project\WhatsApp Image 2026-12-13 at 4.14.21 AM (2).jpeg" alt="Movie Poster" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
+        </div>
         <div class="st-info">
           <h2>Drama Story</h2>
           <p class="st-meta">Drama • 2h 05m • PG-13</p>
@@ -110,8 +122,11 @@
           </div>
         </div>
       </article>
+
       <article class="st-card" data-format="3D IMAX">
-        <div class="st-poster p4"><span>S</span></div>
+        <div class="st-poster p4">
+          <img src="D:\project\WhatsApp Image 2026-12-13 at 4.14.22 AM.jpeg" alt="Movie Poster" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
+        </div>
         <div class="st-info">
           <h2>Sci-Fi Journey</h2>
           <p class="st-meta">Sci-Fi • 2h 30m • PG-13</p>
@@ -132,33 +147,44 @@
           </div>
         </div>
       </article>
+
       <p class="st-empty" id="empty" hidden>No showtimes match this format.</p>
     </section>
   </main>
-<footer class="footer">
-  <p>&copy; 2026 REELIX. All rights reserved.</p>
-</footer>
+
+  <footer class="footer">
+    <p>&copy; 2026 REELIX. All rights reserved.</p>
+  </footer>
+
   <script>
     document.querySelectorAll('.st-day').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        document.querySelectorAll('.st-day').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.st-day').forEach(function (b) {
+          b.classList.remove('active');
+        });
         btn.classList.add('active');
       });
     });
+
     var select = document.getElementById('format');
     select.addEventListener('change', function () {
-      var value = select.value, shown = 0;
+      var value = select.value,
+          shown = 0;
+
       document.querySelectorAll('.st-card').forEach(function (card) {
         var match = value === 'all' || card.dataset.format.split(' ').indexOf(value) !== -1;
         card.style.display = match ? '' : 'none';
         if (match) shown++;
+
         card.querySelectorAll('.st-time').forEach(function (t) {
           var f = t.querySelector('small').textContent;
           t.style.display = (value === 'all' || f === value || f === 'Sold out') ? '' : 'none';
         });
       });
+
       document.getElementById('empty').hidden = shown !== 0;
     });
   </script>
+
 </body>
 </html>
